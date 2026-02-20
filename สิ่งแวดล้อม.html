@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPulse | ค่ายอนุรักษ์สิ่งแวดล้อม</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Kanit', sans-serif; margin: 0; padding: 0; }
+        body { line-height: 1.6; color: #333; background-color: #f4f9f4; scroll-behavior: smooth; }
+        
+        /* 1. Navbar */
+        nav {
+            background: #2d5a27;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo { color: white; font-size: 1.5rem; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 20px; }
+        .nav-links a { color: white; text-decoration: none; transition: 0.3s; font-size: 0.95rem; }
+        .nav-links a:hover { color: #a8e063; }
+
+        /* 2. Hero Section - ใช้รูป ภาพ.jpg */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('ภาพ.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.2rem; margin-bottom: 20px; }
+
+        /* Content Sections */
+        .container { padding: 4rem 10%; }
+        h2 { text-align: center; margin-bottom: 3rem; color: #2d5a27; font-size: 2rem; position: relative; }
+        h2::after { content: ''; width: 50px; height: 3px; background: #a8e063; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        /* 3. กิจกรรม - ใช้รูป นน.jpg */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 250px; object-fit: cover; }
+        .card-content { padding: 1.5rem; }
+        
+        /* 4. สถานที่น่าสนใจ - ใช้รูป 14.jpg */
+        .destination-box { display: flex; flex-wrap: wrap; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .dest-img { flex: 1; min-width: 300px; height: 400px; overflow: hidden; }
+        .dest-img img { width: 100%; height: 100%; object-fit: cover; }
+        .dest-text { flex: 1; min-width: 300px; padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
+
+        /* 5. ผู้พัฒนา - ใช้รูป นย.jpg */
+        .team-section { text-align: center; background: #e8f5e9; padding: 4rem 10%; }
+        .team-img { width: 250px; height: 250px; border-radius: 50%; border: 5px solid white; object-fit: cover; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+            .container { padding: 2rem 5%; }
+        }
+
+        footer { background: #1b331a; color: white; text-align: center; padding: 2rem; }
+        .btn { background: #a8e063; color: #1b331a; padding: 12px 25px; border: none; border-radius: 30px; font-weight: 600; cursor: pointer; text-decoration: none; transition: 0.3s; }
+        .btn:hover { background: #2d5a27; color: white; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">BPKTECHNO</div>
+        <ul class="nav-links">
+            <li><a href="#home">หน้าแรก</a></li>
+            <li><a href="#activities">กิจกรรม</a></li>
+            <li><a href="#destinations">สถานที่</a></li>
+            <li><a href="#about">ผู้พัฒนา</a></li>
+            <li><a href="#contact">ติดต่อเรา</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="home">
+        <h1>สัมผัสลมหนาว 14°C ที่พิทักษ์โลก</h1>
+        <p>เรียนรู้วิถีธรรมชาติและร่วมเป็นส่วนหนึ่งของการอนุรักษ์สิ่งแวดล้อม</p>
+        <a href="#activities" class="btn">เริ่มต้นสำรวจ</a>
+    </header>
+
+    <section class="container" id="activities">
+        <h2>กิจกรรมค่ายอนุรักษ์</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="นน.jpg" alt="กิจกรรมริมน้ำ">
+                <div class="card-content">
+                    <h3>ศึกษาต้นน้ำและลำธาร</h3>
+                    <p>เรียนรู้ระบบนิเวศทางน้ำและการวัดคุณภาพน้ำเบื้องต้นจากสถานที่จริง</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="ภาพ.jpg" alt="เดินป่า">
+                <div class="card-content">
+                    <h3>เดินป่าศึกษาธรรมชาติ</h3>
+                    <p>สำรวจพันธุ์พืชหายากและเรียนรู้การอยู่ร่วมกับธรรมชาติอย่างยั่งยืน</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="destinations" style="background-color: #fff;">
+        <h2>สถานที่ที่น่าสนใจ</h2>
+        <div class="destination-box">
+            <div class="dest-img">
+                <img src="14.jpg" alt="จุดกางเต็นท์">
+            </div>
+            <div class="dest-text">
+                <h3>จุดกางเต็นท์รับลมหนาว</h3>
+                <p>สัมผัสบรรยากาศยามเช้าที่อุณหภูมิ 14 องศาเซลเซียส ท่ามกลางหุบเขาและสายหมอก เป็นจุดเรียนรู้การใช้ชีวิตแบบ Low Carbon ที่ดีที่สุด</p>
+                <br>
+                <button class="btn" onclick="alert('ขอบคุณที่สนใจ! ข้อมูลสถานที่ถูกส่งไปที่เครื่องคุณแล้ว')">ดูแผนที่</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section" id="about">
+        <h2>ผู้พัฒนาเว็บไซต์</h2>
+        <img src="นย.jpg" alt="กลุ่มผู้พัฒนา" class="team-img">
+        <h3>กลุ่ม EcoPulse Team</h3>
+        <p>พวกเราคือกลุ่มเยาวชนที่หลงใหลในเทคโนโลยีและต้องการส่งเสริมการอนุรักษ์โลกผ่านโลกดิจิทัล</p>
+    </section>
+
+    <section class="container" id="contact" style="text-align: center;">
+        <h2>ติดต่อสอบถาม</h2>
+        <p>สนใจเข้าร่วมค่ายหรือสอบถามข้อมูลเพิ่มเติม</p>
+        <br>
+        <form style="max-width: 500px; margin: 0 auto;">
+            <input type="text" placeholder="ชื่อของคุณ" style="width:100%; padding:10px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc;">
+            <input type="email" placeholder="อีเมลติดต่อ" style="width:100%; padding:10px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc;">
+            <textarea placeholder="ข้อความของคุณ" style="width:100%; padding:10px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc; height:100px;"></textarea>
+            <button type="button" class="btn" style="width:100%;" onclick="alert('ส่งข้อความสำเร็จ! ทีมงานจะติดต่อกลับโดยเร็วที่สุด')">ส่งข้อมูล</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 EcoPulse Team | พัฒนาเพื่อการศึกษาอนุรักษ์สิ่งแวดล้อม</p>
+    </footer>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>508TECHNO | ค่ายอนุรักษ์สิ่งแวดล้อมเอราวัณ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Kanit', sans-serif; margin: 0; padding: 0; }
+        body { line-height: 1.6; color: #333; background-color: #f4f9f4; scroll-behavior: smooth; }
+        
+        /* Navbar */
+        nav {
+            background: #1a3c15;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .logo { color: white; font-size: 1.6rem; font-weight: bold; letter-spacing: 1px; }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 20px; }
+        .nav-links a { color: white; text-decoration: none; transition: 0.3s; font-size: 0.95rem; }
+        .nav-links a:hover { color: #a8e063; }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('ภาพ.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 15px; }
+
+        /* Container & Titles */
+        .container { padding: 4rem 10%; }
+        h2 { text-align: center; margin-bottom: 3rem; color: #1a3c15; font-size: 2.2rem; }
+
+        /* Activity Cards - ปรับให้กดแล้วแสดงข้อมูล */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .card { 
+            background: white; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-10px); border: 2px solid #a8e063; }
+        .card img { width: 100%; height: 230px; object-fit: cover; }
+        .card-content { padding: 1.8rem; }
+        .card-content h3 { color: #2d5a27; margin-bottom: 10px; }
+        
+        /* Modal (กล่องแสดงข้อมูลเมื่อกด) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            padding: 20px;
+        }
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .close { position: absolute; right: 20px; top: 10px; font-size: 28px; cursor: pointer; }
+
+        /* Team Section */
+        .team-section { text-align: center; background: #e8f5e9; padding: 4rem 10%; }
+        .team-img { width: 220px; height: 220px; border-radius: 50%; border: 5px solid white; object-fit: cover; margin-bottom: 20px; }
+
+        footer { background: #111; color: #888; text-align: center; padding: 2rem; }
+        .btn { background: #a8e063; color: #1a3c15; padding: 12px 28px; border: none; border-radius: 30px; font-weight: 600; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">🌲 508TECHNO</div>
+        <ul class="nav-links">
+            <li><a href="#home">หน้าแรก</a></li>
+            <li><a href="#activities">กิจกรรม</a></li>
+            <li><a href="#destinations">เอราวัณ</a></li>
+            <li><a href="#about">ผู้พัฒนา</a></li>
+            <li><a href="#contact">ติดต่อ</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="home">
+        <h1>508TECHNO Conservation Camp</h1>
+        <p>ตะลุยน้ำตกเอราวัณ เรียนรู้ระบบนิเวศ ปลูกจิตสำนึกรักษ์ป่า</p>
+    </header>
+
+    <section class="container" id="activities">
+        <h2>กิจกรรมไฮไลท์ (คลิกเพื่อดูรายละเอียด)</h2>
+        <div class="grid">
+            <div class="card" onclick="openModal('trekking')">
+                <img src="นน.jpg" alt="เดินป่า">
+                <div class="card-content">
+                    <h3>🚶‍♂️ เส้นทางเดินป่าศึกษาธรรมชาติ</h3>
+                    <p>สำรวจเส้นทางป่าดิบแล้งและป่าเบญจพรรณ ระยะทางกว่า 2 กม. พร้อมเรียนรู้พรรณไม้</p>
+                </div>
+            </div>
+            <div class="card" onclick="openModal('waterfall')">
+                <img src="14.jpg" alt="น้ำตก">
+                <div class="card-content">
+                    <h3>💧 พิชิตน้ำตก 7 ชั้น</h3>
+                    <p>ท้าทายความสามารถในการเดินขึ้นชมความงามของน้ำตกสีเขียวมรกตทั้ง 7 ชั้น</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody">
+                </div>
+        </div>
+    </div>
+
+    <section class="container" id="destinations" style="background: white; border-radius: 20px; margin: 20px;">
+        <h2 style="margin-bottom: 1rem;">ทำไมต้องไป "น้ำตกเอราวัณ" ?</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto;">อุทยานแห่งชาติเอราวัณ จ.กาญจนบุรี เป็นแหล่งเรียนรู้ทางธรรมชาติที่สำคัญ มีน้ำตกที่มีลักษณะพิเศษคือ "หินปูน" ทำให้น้ำมีสีฟ้าอมเขียวมรกตสวยงาม และยังมีเส้นทางเดินป่าที่ปลอดภัยเหมาะแก่การจัดค่ายเยาวชน</p>
+    </section>
+
+    <section class="team-section" id="about">
+        <h2>ผู้พัฒนาเว็บไซต์</h2>
+        <img src="นย.jpg" alt="508TECHNO Team" class="team-img">
+        <h3>กลุ่ม 508TECHNO</h3>
+        <p>มุ่งเน้นการใช้เทคโนโลยีเพื่อสร้างสื่อสร้างสรรค์ด้านสิ่งแวดล้อม</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 508TECHNO | Environmental Tech Project</p>
+    </footer>
+
+    <script>
+        function openModal(type) {
+            const modal = document.getElementById('infoModal');
+            const body = document.getElementById('modalBody');
+            
+            if(type === 'trekking') {
+                body.innerHTML = `
+                    <h2 style="text-align:left">🚶‍♂️ ข้อมูลการเดินป่าศึกษาธรรมชาติ</h2>
+                    <hr><br>
+                    <p><b>เส้นทาง:</b> รอบบริเวณอุทยานแห่งชาติเอราวัณ</p>
+                    <p><b>สิ่งที่น่าสนใจ:</b> เส้นทางป่าป่าเบญจพรรณและป่าดิบแล้ง ท่านจะได้พบกับต้นไม้ขนาดใหญ่ที่มีอายุยาวนาน และระบบนิเวศของแมลงและสัตว์ป่าขนาดเล็ก</p>
+                    <p><b>ไฮไลท์:</b> จุดชมวิวก่อนถึงน้ำตกชั้นที่ 7 ที่จะเห็นทัศนียภาพของขุนเขาโดยรอบ</p>
+                    <p><b>การเตรียมตัว:</b> รองเท้าผ้าใบหรือรองเท้าเดินป่า, กระติกน้ำ, และกล้องถ่ายรูป</p>
+                `;
+            } else if(type === 'waterfall') {
+                body.innerHTML = `
+                    <h2 style="text-align:left">💧 ข้อมูลน้ำตกเอราวัณ 7 ชั้น</h2>
+                    <hr><br>
+                    <p>น้ำตกเอราวัณมีความยาวประมาณ 1,500 เมตร แบ่งเป็น 7 ชั้นหลัก:</p>
+                    <ul>
+                        <li><b>ชั้นที่ 1 ไหลคืนรัง:</b> เป็นชั้นที่เล่นน้ำได้ง่ายที่สุด</li>
+                        <li><b>ชั้นที่ 2 วังมัจฉา:</b> มีปลาพลวงอาศัยอยู่จำนวนมาก</li>
+                        <li><b>ชั้นที่ 3 ผาน้ำตก:</b> น้ำตกไหลลงมาจากหน้าผาสูง</li>
+                        <li><b>ชั้นที่ 4 อกนางผีเสื้อ:</b> มีหินลักษณะคล้ายหน้าอก หินลื่นสนุก</li>
+                        <li><b>ชั้นที่ 5 เบื่อไม่ลง:</b> มีแอ่งน้ำสีมรกตขนาดใหญ่</li>
+                        <li><b>ชั้นที่ 6 ดงพฤกษา:</b> ล้อมรอบด้วยแมกไม้นานาพรรณ</li>
+                        <li><b>ชั้นที่ 7 ภูผาเอราวัณ:</b> ชั้นสูงสุดที่มีลักษณะคล้ายหัวช้างสามเศียร</li>
+                    </ul>
+                `;
+            }
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('infoModal')) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
